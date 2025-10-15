@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stylo — Where Style Meets Precision Manufacturing</title>
+  <style>
+    /* --- Reset & base --- */
+    :root{
+      --pink:#f8bbd0; --deep:#ec407a; --bg:#fff8fb; --muted:#655; --card:#fff;
+      --maxw:1100px;
+      --floral: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="%23ffdbe9"/><stop offset="1" stop-color="%23fff5f9"/></linearGradient></defs><rect width="100%" height="100%" fill="url(%23g)"/></svg>');
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0; background:var(--bg); color:#222; line-height:1.5}
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    /* --- Header / Nav --- */
+    header{background:linear-gradient(180deg, rgba(248,187,208,0.9), rgba(255,244,250,0.8)); padding:28px 16px; position:sticky; top:0; z-index:50; backdrop-filter: blur(6px); border-bottom: 1px solid rgba(0,0,0,0.04)}
+    .container{max-width:var(--maxw); margin:0 auto}
+    nav{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--deep)); display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 6px 18px rgba(236,64,122,0.15)}
+    .brand h1{font-size:1.15rem;margin:0}
+    .tag{font-size:0.85rem;color:#4a2a3a}
+    .navlinks{display:flex;gap:12px}
+    .navlinks button{background:transparent;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    .navlinks button:hover{background:rgba(0,0,0,0.03)}
+
+    /* --- Hero --- */
+    .hero{padding:48px 16px 32px}
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-card{background:var(--card);padding:28px;border-radius:18px;box-shadow:0 8px 30px rgba(100,0,30,0.04);}
+    .hero h2{margin:0 0 12px;font-size:2rem;color:#401827}
+    .lead{color:#4b2b3c}
+    .cta{margin-top:16px;display:flex;gap:12px}
+    .btn{background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn.light{background:transparent;color:var(--deep);border:1px solid rgba(236,64,122,0.12)}
+
+    /* --- Sections --- */
+    section{padding:48px 16px}
+    h3{margin-top:0;color:#401827}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(120,40,60,0.04)}
+
+    /* --- Services --- */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .service{padding:18px;border-radius:12px}
+
+    /* --- Clients --- */
+    .clients{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .client-badge{background:linear-gradient(90deg,#fff,#fff5f8);padding:10px 14px;border-radius:999px;border:1px solid rgba(0,0,0,0.05);font-weight:700}
+
+    /* --- Gallery --- */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .gallery-item{position:relative;overflow:hidden;border-radius:12px}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+    .gallery-item:hover img{transform:scale(1.08)}
+
+    /* --- Team --- */
+    .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .team .person{background:linear-gradient(180deg,#fff,#fffaf6);padding:12px;border-radius:12px;text-align:center}
+
+    /* --- Contact --- */
+    .form{max-width:720px;margin:0 auto}
+    input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);margin-bottom:10px}
+
+    /* --- Footer --- */
+    footer{padding:20px;text-align:center;color:#5a3240}
+
+    /* --- Animations & Reveal --- */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.3,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* --- Responsive --- */
+    @media (max-width:880px){.hero-grid{grid-template-columns:1fr}.navlinks{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">S</div>
+          <div>
+            <h1>Stylo</h1>
+            <div class="tag">Where Style Meets Precision Manufacturing</div>
+          </div>
+        </div>
+        <div class="navlinks">
+          <button data-to="home">Home</button>
+          <button data-to="about">About</button>
+          <button data-to="services">Services</button>
+          <button data-to="clients">Clients</button>
+          <button data-to="gallery">Gallery</button>
+          <button data-to="team">Team</button>
+          <button data-to="contact">Contact</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero container">
+      <div class="hero-grid">
+        <div class="hero-card reveal">
+          <h2>Quality design & manufacturing for women's apparel</h2>
+          <p class="lead">Stylo partners with leading brands to design, source and manufacture premium female-ready collections. Since <strong>January 3, 2016</strong>, we blend craftsmanship with industrial precision to deliver garments that meet timelines and standards.</p>
+          <div class="cta">
+            <button class="btn" onclick="scrollToSection('contact')">Get a Quote</button>
+            <button class="btn light" onclick="scrollToSection('gallery')">View Portfolio</button>
+          </div>
+        </div>
+
+        <div class="card reveal" style="background-image:var(--floral);background-size:cover;">
+          <h3>Why Stylo?</h3>
+          <ul>
+            <li>End-to-end manufacturing — design to delivery</li>
+            <li>Wide fabric expertise: cotton, silk, chiffon, blends</li>
+            <li>Experienced production teams & quality control</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container reveal">
+      <div class="card">
+        <h3>About Us</h3>
+        <p>Stylo is an Indian-based design and manufacturing partner for women’s clothing brands. We specialize in small-to-large batch production with flexible MOQ and strict quality checks. Founded on January 3, 2016, our team focuses on translating brand vision into well-crafted garments.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container reveal">
+      <h3>Services / What We Do</h3>
+      <div class="services">
+        <div class="service card">
+          <h4>Design & Sampling</h4>
+          <p>Concept to sample: technical sketches, patterning and sample development to match brand aesthetics.</p>
+        </div>
+        <div class="service card">
+          <h4>Fabric Sourcing</h4>
+          <p>We source fabrics and trims across cotton, silk, chiffon and blended textiles with cost-effective suppliers.</p>
+        </div>
+        <div class="service card">
+          <h4>Bulk Manufacturing</h4>
+          <p>High-quality production lines with experienced operators and inline quality checks for consistent output.</p>
+        </div>
+        <div class="service card">
+          <h4>Quality Control & Packaging</h4>
+          <p>Pre-shipment inspections and customized packaging to meet retailer requirements.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section id="clients" class="container reveal">
+      <h3>Clients / Brands We Work With</h3>
+      <div class="clients card" style="padding:14px;">
+        <span class="client-badge">Global Desi</span>
+        <span class="client-badge">Max</span>
+        <span class="client-badge">Neerus</span>
+        <span class="client-badge">Biba</span>
+        <span class="client-badge">Fabindia</span>
+        <span class="client-badge">W for Women</span>
+        <span class="client-badge">Forever 21</span>
+        <span class="client-badge">Zara</span>
+        <span class="client-badge">United Pink</span>
+        <span class="client-badge">Mugdha</span>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="container reveal">
+      <h3>Gallery / Portfolio</h3>
+      <p class="muted">A mix of our in-house photos and production imagery.</p>
+      <div class="gallery-grid" style="margin-top:12px">
+        <!-- Provided images (Update these paths as needed or use online images) -->
+        <div class="gallery-item card"><img src="https://images.unsplash.com/photo-1581090461003-1f63a4a7e8e9?auto=format&fit=crop&w=1200&q=60" alt="Textile machinery" loading="lazy"></div>
+        <div class="gallery-item card"><img src="https://images.unsplash.com/photo-1600180758893-6c4d5f1b1f36?auto=format&fit=crop&w=1200&q=60" alt="Fabric rolls" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="container reveal">
+      <h3>Our Team</h3>
+      <div class="team">
+        <div class="person card">
+          <div style="height:100px;border-radius:8px;background:linear-gradient(135deg,#ffe7f1,#fff);display:flex;align-items:center;justify-content:center;font-weight:700">MD</div>
+          <h4>Managing Director</h4>
+          <p>Oversees production & client relations.</p>
+        </div>
+        <div class="person card">
+          <div style="height:100px;border-radius:8px;background:linear-gradient(135deg,#ffe7f1,#fff);display:flex;align-items:center;justify-content:center;font-weight:700">PM</div>
+          <h4>Production Manager</h4>
+          <p>Manages factory floor & quality.</p>
+        </div>
+        <div class="person card">
+          <div style="height:100px;border-radius:8px;background:linear-gradient(135deg,#ffe7f1,#fff);display:flex;align-items:center;justify-content:center;font-weight:700">DS</div>
+          <h4>Design & Sampling</h4>
+          <p>Sample development and trims.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container reveal">
+      <h3>Contact / Inquiry</h3>
+      <div class="card form">
+        <p>Share your requirements and we'll get back to you. (This is a static form for now — submissions do not get emailed.)</p>
+        <form id="inquiry">
+          <input name="name" placeholder="Your name" required>
+          <input name="email" type="email" placeholder="Your email" required>
+          <input name="phone" placeholder="Phone (optional)">
+          <select name="interest">
+            <option value="">Select enquiry type</option>
+            <option>Design & Sampling</option>
+            <option>Bulk Manufacturing</option>
+            <option>Fabric Sourcing</option>
+            <option>Other</option>
+          </select>
+          <textarea name="message" rows="5" placeholder="Tell us about your order / requirements" required></textarea>
+          <button class="btn" type="submit">Submit Inquiry</button>
+        </form>
+        <div id="thanks" style="display:none;margin-top:12px;padding:12px;background:#fff7fb;border-radius:8px;border:1px solid rgba(236,64,122,0.08)">Thanks! Your inquiry has been recorded. We'll reach out soon.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px">© <span id="year"></span> Stylo — Where Style Meets Precision Manufacturing</div>
+      <small style="color:#7b4860">We respect your privacy — contact details are collected only via the inquiry form.</small>
+    </div>
+  </footer>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth scroll
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.querySelectorAll('button[data-to]').forEach(b=>b.addEventListener('click',()=>scrollToSection(b.getAttribute('data-to'))));
+
+    // reveal on scroll
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    // gallery lightbox (simple)
+    document.querySelectorAll('.gallery-item img').forEach(img=>{
+      img.style.cursor='zoom-in';
+      img.addEventListener('click',()=>{
+        const overlay = document.createElement('div');
+        overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:9999';
+        const big = document.createElement('img'); big.src=img.src; big.style.maxWidth='90%'; big.style.maxHeight='90%'; big.style.borderRadius='8px';
+        overlay.appendChild(big);
+        overlay.addEventListener('click',()=>overlay.remove());
+        document.body.appendChild(overlay);
+      });
+    });
+
+    // handle form (static) - show thank you
+    document.getElementById('inquiry').addEventListener('submit',function(e){
+      e.preventDefault();
+      this.style.display='none';
+      document.getElementById('thanks').style.display='block';
+      // store in localStorage (for client-side preview)
+      const data = Object.fromEntries(new FormData(this));
+      let list = JSON.parse(localStorage.getItem('stylo_inquiries')||'[]');
+      list.push({time:new Date().toISOString(),...data});
+      localStorage.setItem('stylo_inquiries', JSON.stringify(list));
+    });
+  </script>
+</body>
+</html>
